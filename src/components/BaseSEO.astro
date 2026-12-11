@@ -6,12 +6,18 @@ interface Offer {
   unit?: 'MON';
 }
 
+interface Faq {
+  q: string;
+  a: string;
+}
+
 interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
   noindex?: boolean;
   offers?: Offer[];
+  faqs?: Faq[];
 }
 
 const {
@@ -19,7 +25,8 @@ const {
   description = "Website design, hosting and domain management for small businesses, sole traders and community groups. Clear starting prices, fully remote, Australia-wide.",
   ogImage = "/KrauseIT_Social.png",
   noindex = false,
-  offers = []
+  offers = [],
+  faqs = []
 } = Astro.props;
 
 const siteURL = new URL("/", Astro.site).toString();
@@ -85,7 +92,20 @@ const structuredData = {
           }))
         }
       })
-    }
+    },
+    ...(faqs.length > 0
+      ? [
+          {
+            "@type": "FAQPage",
+            "@id": `${canonicalURL.toString()}#faq`,
+            mainEntity: faqs.map((item) => ({
+              "@type": "Question",
+              name: item.q,
+              acceptedAnswer: { "@type": "Answer", text: item.a }
+            }))
+          }
+        ]
+      : [])
   ]
 };
 ---

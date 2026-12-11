@@ -13,15 +13,16 @@ interface Props {
   description?: string;
   noindex?: boolean;
   offers?: ComponentProps<typeof BaseSEO>['offers'];
+  faqs?: ComponentProps<typeof BaseSEO>['faqs'];
 }
 
-const { title, description, noindex, offers } = Astro.props;
+const { title, description, noindex, offers, faqs } = Astro.props;
 ---
 
 <!DOCTYPE html>
 <html lang="en-AU">
   <head>
-    <BaseSEO title={title} description={description} noindex={noindex} offers={offers} />
+    <BaseSEO title={title} description={description} noindex={noindex} offers={offers} faqs={faqs} />
     {GA_MEASUREMENT_ID && (
       <>
         <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}></script>

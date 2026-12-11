@@ -20,6 +20,7 @@ const work = [
     blurb: 'A calm, warm site for a sleep coach supporting families with children aged 0–4, with a custom client portal: families who buy a package get their own dashboard, managed by Dana from WordPress.',
     url: 'https://danakrause.com',
     image: '/work/danakrause.com.webp',
+    alt: 'Homepage of the Dana Krause Sleep Coaching website, showing a sleeping baby and the headline "Better sleep. Your way."',
   },
   {
     name: 'Team McQueen — Car 95',
@@ -27,6 +28,7 @@ const work = [
     blurb: 'A bold fundraising site for a Variety WA Bash team, with donations, sponsorship and the story of the car.',
     url: 'https://bashcar95.org',
     image: '/work/bashcar95.org.webp',
+    alt: 'Homepage of the Team McQueen Car 95 website, showing the team\'s red Commodore wagon for the Variety WA Bash',
   },
   {
     name: 'On Point Events',
@@ -34,6 +36,7 @@ const work = [
     blurb: 'A polished single-page site for an MC who hosts conferences, leadership forums, gala dinners and awards nights, built to turn visitors into enquiries.',
     url: 'https://onpointevents.com.au',
     image: '/work/onpointevents.com.au.webp',
+    alt: 'Homepage of the On Point Events website, an MC for conferences, leadership forums, gala dinners and awards events',
   },
   {
     name: 'Courtney Turner Remedial Massage',
@@ -41,6 +44,7 @@ const work = [
     blurb: 'A booking-focused site for a home-clinic remedial massage therapist.',
     url: null,
     image: null,
+    alt: '',
   },
 ];
 
@@ -141,7 +145,7 @@ const faqs = [
     <div class="container hero-container">
       <div class="hero-content">
         <span class="badge badge-brand">Websites · Hosting · Domains</span>
-        <h1>Your website, done properly.</h1>
+        <h1>Websites and hosting for small businesses, done properly.</h1>
         <p class="hero-subhead">
           Krause IT designs, builds and hosts websites for small businesses, sole traders and community groups. We look after your site, hosting and domain, backed by a systems administrator's know-how. You own your website, with no lock-in. Fully remote, Australia-wide.
         </p>
@@ -210,7 +214,7 @@ const faqs = [
           <article class:list={['work-card', { 'work-card-soon': !item.url }]}>
             {item.image ? (
               <a href={item.url} class="work-thumb" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-                <img src={item.image} alt="" width="960" height="600" loading="lazy" />
+                <img src={item.image} alt={item.alt} width="960" height="600" loading="lazy" />
               </a>
             ) : (
               <div class="work-thumb work-thumb-placeholder" aria-hidden="true">
@@ -457,7 +461,7 @@ const faqs = [
       <div class="faq-list">
         {faqs.map((item) => (
           <details class="faq-item">
-            <summary>{item.q}</summary>
+            <summary><h3 class="faq-question">{item.q}</h3></summary>
             <p>{item.a}</p>
           </details>
         ))}
@@ -1409,6 +1413,14 @@ const faqs = [
     font-weight: 600;
     font-size: 1.15rem;
     color: var(--color-text-main);
+  }
+
+  .faq-item summary .faq-question {
+    margin: 0;
+    font: inherit;
+    letter-spacing: inherit;
+    line-height: inherit;
+    color: inherit;
   }
 
   .faq-item summary::-webkit-details-marker {

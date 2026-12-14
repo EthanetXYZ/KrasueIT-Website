@@ -11,6 +11,10 @@ const pricing = {
 };
 // ─────────────────────────────────────────────────────────────────
 
+// Cloudflare Turnstile site key (public). Set PUBLIC_TURNSTILE_SITE_KEY in Netlify.
+// Without it, Cloudflare's test key is used, which shows a "testing only" widget.
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '1x00000000000000000000AA';
+
 const fmt = (n: number) => `$${n.toLocaleString('en-AU')}`;
 
 const work = [
@@ -494,8 +498,11 @@ const faqs = [
             <h3>Start with the basics</h3>
             <p>A few details are enough. We'll work out the rest together.</p>
           </div>
-          <form name="contact-form" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="bot-field" class="contact-form">
-            <input type="hidden" name="form-name" value="contact-form" />
+          <form name="contact" method="POST" action="/api/contact" class="contact-form">
+            <p class="form-error" data-form-error role="alert" hidden>
+              Sorry, your enquiry didn't go through. Please complete the check below and try again, or email
+              <a href="mailto:hello@krauseit.com.au">hello@krauseit.com.au</a>.
+            </p>
             <p class="sr-only">
               <label>Do not fill this out if you are human: <input name="bot-field" /></label>
             </p>
@@ -541,6 +548,8 @@ const faqs = [
               <label for="message" class="form-label">Tell us a bit more</label>
               <textarea id="message" name="message" required class="form-control" rows="5" placeholder="What does your business do, and what should the website help with? Include your current website or domain if you have one."></textarea>
             </div>
+
+            <div class="cf-turnstile form-turnstile" data-sitekey={turnstileSiteKey} data-theme="light" data-size="flexible"></div>
 
             <button type="submit" class="btn btn-primary btn-block">Send enquiry</button>
             <p class="form-privacy">We'll only use your details to reply to your enquiry. See our <a href="/privacy/">privacy policy</a>.</p>
@@ -1549,6 +1558,26 @@ const faqs = [
     color: var(--color-text-muted);
   }
 
+  .form-turnstile {
+    margin-top: var(--spacing-sm);
+    min-height: 65px;
+  }
+
+  .form-error {
+    margin-bottom: var(--spacing-md);
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: 1px solid #fca5a5;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: #991b1b;
+    font-size: 0.95rem;
+  }
+
+  .form-error a {
+    color: inherit;
+    text-decoration: underline;
+  }
+
   .contact-form .btn-block {
     width: 100%;
     margin-top: var(--spacing-xs);
@@ -1567,7 +1596,15 @@ const faqs = [
   }
 </style>
 
+<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
 <script>
+  // Show the error note when the form handler sends someone back with ?form=error
+  if (new URLSearchParams(window.location.search).get('form') === 'error') {
+    const formError = document.querySelector<HTMLElement>('[data-form-error]');
+    if (formError) formError.hidden = false;
+  }
+
   const picker = document.querySelector<HTMLElement>('[data-picker]');
   const estimateEl = document.querySelector<HTMLElement>('[data-picker-estimate]');
   const detailEl = document.querySelector<HTMLElement>('[data-picker-detail]');

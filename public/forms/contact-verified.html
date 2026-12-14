@@ -1,0 +1,24 @@
+<!doctype html>
+<!--
+  Not a real page. Netlify Forms needs to see a form's fields in the built HTML
+  to accept submissions for it. The contact form on the home page posts to
+  /api/contact (netlify/functions/contact.mjs), which checks Turnstile and then
+  submits to this form by name. Keep the field names in step with FIELDS there.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Form registration</title>
+  </head>
+  <body>
+    <form name="contact-verified" data-netlify="true" hidden>
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <input type="text" name="business" />
+      <input type="text" name="need" />
+      <textarea name="message"></textarea>
+      <textarea name="selections"></textarea>
+    </form>
+  </body>
+</html>
